@@ -183,7 +183,8 @@ class FrameHint {
       }
     }
     if (!session_) return;
-    const int64_t effective_target = (period_ns * 3) / 4;
+    // Meta = metade do intervalo entre quadros (antes era 3/4)
+    const int64_t effective_target = period_ns / 2;
     if (effective_target != target_ns_ && seams_.update_target(session_, effective_target) == 0)
       target_ns_ = effective_target;
     int64_t reported_ns = actual_ns;
